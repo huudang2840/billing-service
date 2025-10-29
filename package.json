@@ -15,6 +15,9 @@
         "kind": "file-based-messaging",
         "file": "../msg-box"
       }
+    },
+    "server": {
+      "port": 4005
     }
   },
   "scripts": {

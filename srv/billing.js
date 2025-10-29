@@ -3,10 +3,10 @@ const cds = require( '@sap/cds' )
 class BillingService extends cds.ApplicationService {
     async init () {
 
-        // 1. Kết nối message broker, subscribe OrderSubmitted
+        // 1. Connect to messaging and register event handler for 'OrderSubmitted' events
         const messaging = await cds.connect.to( 'messaging' )
 
-        messaging.on( 'OrderSubmitted', async msg => {
+        messaging.on( 'OrderSubmitted2', async msg => {
             try
             {
                 const {orderId, total, itemCount, submittedAt, customer} = msg.data
@@ -35,7 +35,6 @@ class BillingService extends cds.ApplicationService {
             }
         } )
 
-        // 2. Expose action ping() qua HTTP
         this.on( 'ping', async req => {
             return {
                 status: 'ok',
@@ -44,10 +43,8 @@ class BillingService extends cds.ApplicationService {
             }
         } )
 
-        // 3. Expose action getBillingLogs() qua HTTP
         this.on( 'getBillingLogs', async req => {
             const {BillingEvents} = this.entities
-            // đơn giản nhất: SELECT * FROM BillingEvents ORDER BY receivedAt DESC (nếu cột đó tồn tại)
             const rows = await SELECT.from( BillingEvents ).orderBy( {receivedAt: 'desc'} )
             return rows
         } )

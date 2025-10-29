@@ -13,13 +13,13 @@ service BillingService {
     @readonly
     entity BillingEvents as projection on shop.BillingEventLog;
 
-    // Action test sống/chết
+    // Simple health check action
     action ping()           returns {
         status : String;
         now : Timestamp;
         note : String;
     };
 
-    // Action debug: đọc log event đã consume
+    // Action to retrieve all billing logs
     action getBillingLogs() returns many BillingEvents;
 }
