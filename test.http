@@ -1,0 +1,10 @@
+POST http://localhost:52381/odata/v4/billing/ping
+Content-Type: application/json
+
+{}
+
+### 2. Read billing logs via BillingService
+POST http://localhost:52381/odata/v4/billing/getBillingLogs
+Content-Type: application/json
+
+{}
